@@ -8,3 +8,12 @@ wheels/
 
 # Virtual environments
 .venv
+.git
+tomato-leaves-dataset/
+
+
+# macbook ko kira haru
+.DS_Store
+.vscode
+
+countimages.py
