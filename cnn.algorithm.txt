@@ -1,0 +1,64 @@
+CONVOLUTIONAL NEURAL NETWORK (CNN) ALGORITHM - TOMATO DISEASE PREDICTION
+
+SIMPLE FLOW:
+
+START
+    LOAD training, validation, test images and labels
+    RESIZE all images to 224×224
+    NORMALIZE pixel values (divide by 255)
+END
+
+BUILD MODEL
+    CREATE neural network with:
+        4 convolutional blocks (32 → 64 → 128 → 256 filters)
+        MaxPooling layers
+        Dropout layers (prevent overfitting)
+        2 dense layers (512, 256 neurons)
+        Output layer (8 neurons for 8 diseases)
+    
+    COMPILE with Adam optimizer and crossentropy loss
+END BUILD
+
+TRAINING
+    FOR each epoch (50 total)
+        FOR each batch in training data
+            RESIZE and NORMALIZE images
+            RANDOMLY rotate, flip, shift images
+            
+            FORWARD pass → get predictions
+            CALCULATE loss
+            
+            BACKWARD pass → calculate gradients
+            UPDATE weights
+        END FOR
+        
+        FOR each batch in validation data
+            RESIZE and NORMALIZE images
+            FORWARD pass → get predictions
+            CALCULATE validation loss
+        END FOR
+        
+        IF validation loss improved
+            SAVE model
+        ELSE
+            INCREASE patience counter
+        END IF
+        
+        IF patience > 10
+            STOP training
+        END IF
+    END FOR
+END TRAINING
+
+PREDICTION
+    INPUT: test image
+    RESIZE to 224×224
+    NORMALIZE pixels
+    
+    FORWARD pass through model
+    GET probability for each disease
+    
+    RETURN disease with highest probability
+END PREDICTION
+
+END

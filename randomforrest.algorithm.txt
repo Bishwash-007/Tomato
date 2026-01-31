@@ -1,0 +1,33 @@
+RANDOM FOREST ALGORITHM - TOMATO DISEASE PREDICTION
+
+SIMPLE FLOW:
+
+START
+    LOAD training images and labels
+    RESIZE all images to 224×224
+    NORMALIZE pixel values
+END
+
+TRAINING
+    FOR i = 1 to 100 trees
+        SAMPLE random data with replacement
+        BUILD decision tree on sample
+        STORE tree in forest
+    END FOR
+END TRAINING
+
+PREDICTION
+    INPUT: test image
+    RESIZE to 224×224
+    NORMALIZE pixels
+    
+    FOR each tree in forest
+        GET prediction from tree
+    END FOR
+    
+    COUNT votes for each disease
+    PICK disease with most votes
+    RETURN disease and confidence
+END PREDICTION
+
+END

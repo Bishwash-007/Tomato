@@ -1,0 +1,32 @@
+SUPPORT VECTOR MACHINE (SVM) ALGORITHM - TOMATO DISEASE PREDICTION
+
+START
+    LOAD training images and labels
+    RESIZE all images to 224×224
+    NORMALIZE pixel values
+    APPLY standard scaler to features
+END
+
+TRAINING
+    FOR each of 8 diseases
+        CREATE binary labels (+1 for this disease, -1 for others)
+        TRAIN SVM with RBF kernel
+        STORE trained SVM
+    END FOR
+END TRAINING
+
+PREDICTION
+    INPUT: test image
+    RESIZE to 224×224
+    NORMALIZE pixels
+    APPLY same standard scaler
+    
+    FOR each disease SVM
+        CALCULATE decision score
+    END FOR
+    
+    PICK disease with highest score
+    RETURN disease and confidence
+END PREDICTION
+
+END
